@@ -111,15 +111,10 @@ export default function LoginPage() {
                       )}
                     </button>
                      <button type="button" className="btn w-full">Become a Dealer</button>
-                  
                 </form>
-
-             
                 </div>
             </div>
             </div>
-
-
     </div>
   );
 }

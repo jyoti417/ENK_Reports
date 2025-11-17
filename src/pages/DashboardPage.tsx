@@ -5,13 +5,13 @@ export default function DashboardPage() {
 
   return (
      <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 
-                px-4 py-6  ">
+                px-4 py-2  ">
       {networks.map((item) => {
         let path: string = "/"; // ✅ default string
 
-        if (item.type === "dashboard" && item.route) {
-          path = item.route;
-        }
+        // if (item.type === "dashboard" && item.route) {
+        //   path = item.route;
+        // }
         if (item.type === "emida" && item.value) {
            path = `/EmRecharge/${item.value}`;
         }
@@ -23,7 +23,7 @@ export default function DashboardPage() {
           key={item.id}
           to={path}
           className={`flex items-center justify-center
-    h-25 
+    h-40 
     p-0 m-[15px_0_5px]
     rounded-[5px] border  
     shadow-[12px_12px_15px_#bac0d2,-3px_-4px_15px_#e8f0ff]

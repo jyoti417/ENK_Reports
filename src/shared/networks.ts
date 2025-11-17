@@ -17,14 +17,14 @@ export interface Network {
 
 const networks = [
     // 🔹 Dashboard Items
-    { id: 1, name: "LinkUp", type: "dashboard", route: "/linkup", img: Images.logos.linkup, bg: "bg-linkup" },
-    { id: 2, name: "Surf", type: "dashboard", route: "/SurfDashboard", img: Images.logos.surf, bg: "bg-surfdashbpard" },
-    { id: 3, name: "Boom", type: "dashboard", route: "/BoomDashboard", img: Images.logos.boom, bg: "bg-boomdashboard" },
-    { id: 4, name: "T-Mobile", type: "dashboard", route: "/TMODashboard", img: Images.logos.tmobile, bg: "bg-tmodashboard" },
-    { id: 5, name: "Wifly", type: "dashboard", route: "/WiflyDashboard", img: Images.logos.wifly, bg: "bg-tmodashboard" },
-    { id: 6, name: "Unidata", type: "dashboard", route: "/UnidataDashboard", img: Images.logos.unidata, bg: "bg-unidatadashboard" },
-    { id: 7, name: "Ultra", type: "dashboard", route: "/UltraDashboard", img: Images.logos.ultra, bg: "bg-ultradashboard" },
-    { id: 8, name: "Rivertel", type: "dashboard", route: "/RivertelDashboard", img: Images.logos.rivertel, bg: "bg-riverteldashboard" },
+    // { id: 1, name: "LinkUp", type: "dashboard", route: "/linkup", img: Images.logos.linkup, bg: "bg-linkup" },
+    // { id: 2, name: "Surf", type: "dashboard", route: "/SurfDashboard", img: Images.logos.surf, bg: "bg-surfdashbpard" },
+    // { id: 3, name: "Boom", type: "dashboard", route: "/BoomDashboard", img: Images.logos.boom, bg: "bg-boomdashboard" },
+    // { id: 4, name: "T-Mobile", type: "dashboard", route: "/TMODashboard", img: Images.logos.tmobile, bg: "bg-tmodashboard" },
+    // { id: 5, name: "Wifly", type: "dashboard", route: "/WiflyDashboard", img: Images.logos.wifly, bg: "bg-tmodashboard" },
+    // { id: 6, name: "Unidata", type: "dashboard", route: "/UnidataDashboard", img: Images.logos.unidata, bg: "bg-unidatadashboard" },
+    // { id: 7, name: "Ultra", type: "dashboard", route: "/UltraDashboard", img: Images.logos.ultra, bg: "bg-ultradashboard" },
+    // { id: 8, name: "Rivertel", type: "dashboard", route: "/RivertelDashboard", img: Images.logos.rivertel, bg: "bg-riverteldashboard" },
 
         // 🔹 Epay Networks
         { id: 201, name: "AT&T", type: "epay", networkId: 66, img: Images.logos.att, bg: "bg-atnt" },

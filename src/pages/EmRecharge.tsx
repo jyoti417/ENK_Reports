@@ -47,7 +47,7 @@ export default function EmRecharge() {
       try {
         const res = await EmidaApi.getPlans({ networkid: currentNetwork.value });
         if (res.statusCode === 1200) setPlans(res.data);
-        else setApiMessage(res.message);
+        else setApiMessage(res.message ?? "Default ");
       } catch (err: any) {
         setApiMessage(err.message || "Something went wrong");
       } finally {

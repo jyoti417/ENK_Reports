@@ -42,17 +42,29 @@ export default function ActivationLedgerReport() {
   const [reportData, setReportData] = useState<Order[]>([]);
   const [columns, setColumns] = useState<any[]>([]);
   const [baseURL] = useState<string>("GetActivationLedger");
+  const selectedClientID = filters.level4 || filters.level3 || filters.level2 || filters.level1 || 1;
   // ---------------- Fetch Report Data ----------------
   const fetchReportData = useCallback(async () => {
     setIsLoading(true);
     try {
-      const data = await Report.getActivationLedgerReport(from, to, filters,baseURL);
+       const params = {
+        ClientID: selectedClientID,
+        ClientTypeID: 1,
+        LoginID: 1,
+        CurrentLogin: 1,
+        FromDate: from.toISOString().split("T")[0],
+        ToDate: to.toISOString().split("T")[0]
+      };
+
+      const data = await Report.getReport(baseURL, params);
       if (data.length > 0) {
         setReportData(data);
         const dynamicColumns = Object.keys(data[0]).map((key) => ({
           name: key.replace(/([A-Z])/g, " $1").trim(),
           selector: (row: Order) => row[key],
           sortable: true,
+          width: '150px',
+          wrap: true,
         }));
         setColumns(dynamicColumns);
       } else {

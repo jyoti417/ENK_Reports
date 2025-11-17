@@ -1,4 +1,7 @@
-import { format } from "date-fns";
+// import { format } from "date-fns";
+
+ const controller  = new AbortController();
+ const signal = controller.signal; 
 
 /**
  * Generic API Response Wrapper
@@ -42,60 +45,61 @@ export namespace Dashboard {
  * ------------------ REPORT ------------------
  */
 export namespace Report {
-  export interface ActivationLedgerRequest {
-    ClientID: number;
+  export interface reportsparams {
+    ClientID?: number;
     ClientTypeID: number;
     LoginID: number;
-    CurrentLoginID: number;
+    CurrentLogin: number;
     FromDate: string;
     ToDate: string;
-    level1?: string;
-    level2?: string;
-    orderType?: string;
-    status?: string;
+    DistributorId?: number;
+    Status?: string;
+    transactionID?: number;
+
   }
 
   export type ActivationLedgerResponse = ApiResponse<any[]>;
 
-  // ✅ MAIN API — Get Ledger Report
-  export const getActivationLedgerReport = async (
-    from: Date,
-    to: Date,
-    filters: any,
+  // ✅ MAIN API — Get Report
+  export const getReport = async (
     baseUrl: string,
+    params?: reportsparams
   ): Promise<any[]> => {
     try {
-      const params = {
-        ClientID: 1,
-        ClientTypeID: 1,
-        LoginID: 1,
-        CurrentLoginID: 1,
-        FromDate: from.toISOString().split("T")[0],
-        ToDate: to.toISOString().split("T")[0],
-        level1: filters.level1 || "",
-        level2: filters.level2 || "",
-        orderType: filters.orderType || "",
-        status: filters.status || "",
-      };
-
+     
       const queryString = new URLSearchParams(params as any).toString();
+    
       const res = await fetch(
-        `http://104.42.44.252/ENKReportsAPI/api/Reports/${baseUrl}?${queryString}`
+        `${import.meta.env.VITE_BASE_URL}/ENKReportsAPI/api/Reports/${baseUrl}?${queryString}`,{ signal }
       );
       const data = await res.json();
-      return data?.data ? JSON.parse(data.data) : [];
-    } catch (err) {
-      console.error("❌ Report API Error:", err);
-      return [];
-    }
-  };
+       if (!data) return [];
 
+      if (data.data && typeof data.data === "string") {
+      try {
+        const parsed = JSON.parse(data.data);
+        return Array.isArray(parsed) ? parsed : parsed || [];
+      } catch (err) {
+        return Array.isArray(data.data) ? data.data : [];
+      }
+    }
+    if (data.data && Array.isArray(data.data)) return data.data;
+    if (data.Table && Array.isArray(data.Table)) return data.Table;
+
+    if (Array.isArray(data)) return data;
+
+    return [];
+  } catch (err) {
+    console.error("❌ Report API Error:", err);
+    return [];
+  }
+  }
   // ✅ SINGLE GENERIC DROPDOWN FETCH FUNCTION
   export const getDropdownData = async (treeLevel:number,distributorID:number) => {
          try {
 
             const response = await fetch(
-                `http://104.42.44.252/ENKReportsAPI/api/LevelDistributor/GETLevelDistributor?treeLevel=${treeLevel}&distributorID=${distributorID}`
+                `${import.meta.env.VITE_BASE_URL}/ENKReportsAPI/api/LevelDistributor/GETLevelDistributor?treeLevel=${treeLevel}&distributorID=${distributorID}`
             );
             const data = await response.json();
             return data.Table ;

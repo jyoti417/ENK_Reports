@@ -96,6 +96,7 @@ export default function ReportTable({
       )}
 
       {/* Table */}
+     <div className="overflow-x-auto w-full max-w-full border rounded-lg">
       <DataTable
         columns={columns}
         data={data}
@@ -105,7 +106,9 @@ export default function ReportTable({
         fixedHeaderScrollHeight="400px"
         customStyles={customStyles}
         progressPending={isLoading}
+         className="w-full"
       />
+      </div>
     </div>
   );
 }

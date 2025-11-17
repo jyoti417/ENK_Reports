@@ -15,12 +15,12 @@ export interface FilterFormProps {
   >;
 }
 
-// export type DropdownProps ={
-//   isOpen: boolean;
-//   onClose: () => void;
-//   children: React.ReactNode;
-//   className?: string;
-// }
+export type DropdownProps ={
+  isOpen: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+  className?: string;
+}
 
 // export type FilterFormProps = {
 //   name: string;
