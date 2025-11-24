@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ReportLayout from "../components/reports/ReportLayout"
 import { useLocation } from "react-router-dom";
 
+
 export default function Reports()  {
 
 const location = useLocation();

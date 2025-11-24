@@ -23,18 +23,18 @@ export default function DashboardPage() {
           key={item.id}
           to={path}
           className={`flex items-center justify-center
-    h-40 
-    p-0 m-[15px_0_5px]
-    rounded-[5px] border  
-    shadow-[12px_12px_15px_#bac0d2,-3px_-4px_15px_#e8f0ff]
-    origin-bottom-right transform-gpu
-    transition-all duration-200 ease-in-out
-    hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[3px_3px_1px_#6e6e6e]
-    focus:not-active:translate-x-[5px] focus:not-active:translate-y-[5px]
-    focus:not-active:shadow-[0px_0px_10px_#000000]
-    focus:not-active:bg-[#e4e4e4] focus:not-active:text-[#dedede]
-    dark:bg-gray-400 dark:border-gray-900 dark:shadow-none dark:hover:shadow-none dark:text-white
-    ${item.bg}`}  >
+          h-40 
+          p-0 m-[15px_0_5px]
+          rounded-[5px] border  
+          shadow-[12px_12px_15px_#bac0d2,-3px_-4px_15px_#e8f0ff]
+          origin-bottom-right transform-gpu
+          transition-all duration-200 ease-in-out
+          hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[3px_3px_1px_#6e6e6e]
+          focus:not-active:translate-x-[5px] focus:not-active:translate-y-[5px]
+          focus:not-active:shadow-[0px_0px_10px_#000000]
+          focus:not-active:bg-[#e4e4e4] focus:not-active:text-[#dedede]
+          dark:bg-gray-400 dark:border-gray-900 dark:shadow-none dark:hover:shadow-none dark:text-white
+          ${item.bg}`}  >
           <img src={item.img} alt={item.name} className="object-contain w-30" />
         </Link>
         );

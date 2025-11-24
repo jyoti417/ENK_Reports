@@ -8,7 +8,7 @@ import EpayRecharge from "../pages/EpayRecharge";
 import Reports from "../pages/Reports";
 export default function AppRoutes() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/ReportsReact">
           <Routes>
             {/* <Route element={<PrivateRoute />}> */}
             <Route path="/" element={<Navigate to="/Reports?type=master-rtr" replace />} />

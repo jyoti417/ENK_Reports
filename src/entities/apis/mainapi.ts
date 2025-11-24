@@ -58,7 +58,6 @@ export namespace Report {
 
   }
 
-  export type ActivationLedgerResponse = ApiResponse<any[]>;
 
   // ✅ MAIN API — Get Report
   export const getReport = async (

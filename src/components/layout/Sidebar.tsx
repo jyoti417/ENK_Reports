@@ -3,11 +3,11 @@ import { Link, useLocation } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { useSidebar } from "../../contexts/ui/SidebarContext";
 import type { NavItem } from "../../entities/modals/component/layout";
-import networks from "../../shared/networks";
+// import networks from "../../shared/networks";
 
 
-const defaultEmida = networks.find(n => n.type === "emida");
-const defaultEpay = networks.find(n => n.type === "epay");
+// const defaultEmida = networks.find(n => n.type === "emida");
+// const defaultEpay = networks.find(n => n.type === "epay");
 
 export const Icons = {
   DashboardIcon: <Icon icon="ri:dashboard-line" className="w-4 h-4" />,
@@ -81,17 +81,17 @@ const navItems: NavItem[] = [
     // },
 
         { icon: Icons.DashboardIcon, name: "Master RTR Reports", path: "/Reports?type=master-rtr" },
-        { icon: Icons.ListIcon, name: "Account Report", path: "/Reports?type=activation-ledger" },
-        {icon: Icons.UserCircleIcon, name: "Boom Activation Report", path: "/Reports?type=boom-activation" },
-        {  icon: Icons.CalenderIcon, name: "Recharge",subItems: ([defaultEmida && {
-            name: "Emida Recharge",
-            path: `/EmRecharge/${defaultEmida.value}`,
-          },
-            defaultEpay &&{
-            name: "EPay Recharge",
-            path: `/EpayRecharge/${defaultEpay.networkId}`,
-        },
-      ].filter(Boolean)) as NavItem[],},
+      //   { icon: Icons.ListIcon, name: "Account Report", path: "/Reports?type=activation-ledger" },
+      //   {icon: Icons.UserCircleIcon, name: "Boom Activation Report", path: "/Reports?type=boom-activation" },
+      //   {  icon: Icons.CalenderIcon, name: "Recharge",subItems: ([defaultEmida && {
+      //       name: "Emida Recharge",
+      //       path: `/EmRecharge/${defaultEmida.value}`,
+      //     },
+      //       defaultEpay &&{
+      //       name: "EPay Recharge",
+      //       path: `/EpayRecharge/${defaultEpay.networkId}`,
+      //   },
+      // ].filter(Boolean)) as NavItem[],},
 
 
   // {
@@ -280,7 +280,6 @@ export default function Sidebar(){
     <span className="menu-item-text">{nav.name}</span>
   )}
 </Link>
-
               )
             )}
 
@@ -346,11 +345,11 @@ export default function Sidebar(){
         <Link to="/" className="flex flex-col items-center  pb-1 ">
           {isExpanded || isHovered || isMobileOpen ? (
             <>
-              <img className="dark:hidden" src="../../logo/enk_logo.png" alt="Logo" width={100} height={40} />
-              <img className="hidden dark:block" src="../../logo/enk_logo.png" alt="Logo" width={100} height={40} />
+              <img className="dark:hidden" src="../ReportsReact/logo/enk_logo.png" alt="Logo" width={100} height={40} />
+              <img className="hidden dark:block" src="../ReportsReact/logo/enk_logo.png" alt="Logo" width={100} height={40} />
             </>
           ) : (
-            <img src="../../logo/enk_logo.png" alt="Logo" width={60} height={32} />
+            <img src="../ReportsReact/logo/enk_logo.png" alt="Logo" width={60} height={32} />
           )}
         </Link>
       </div>

@@ -1,5 +1,5 @@
 import config from "../../config";
-import type { ApiResponse ,Auth,Dashboard,Emida,Report } from "../../entities/apis/mainapi";
+import type { ApiResponse ,Auth,Dashboard,Emida } from "../../entities/apis/mainapi";
 
 export class mainApiInstanceService {
   private baseUrl: string;
@@ -86,12 +86,12 @@ export class mainApiInstanceService {
   };
 
   // report
-public Report = {
-  getActivationLedger: (params: Report.ActivationLedgerRequest) =>
-    this.request<Report.ActivationLedgerResponse>(
-      `${config.endpoints.Report.ActivationLedger}?${new URLSearchParams(params as any).toString()}`
-    ),
-};
+// public Report = {
+//   getActivationLedger: (params: Report.ActivationLedgerRequest) =>
+//     this.request<Report.ActivationLedgerResponse>(
+//       `${config.endpoints.Report.ActivationLedger}?${new URLSearchParams(params as any).toString()}`
+//     ),
+// };
 
 
   //emida recharge
